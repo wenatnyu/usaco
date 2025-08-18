@@ -35,9 +35,7 @@ gemini cli 爬取题目做成problem.js
  1.  把“随机组卷“”的“Random”底色改成彩虹色
  2. 主页index.html进入之前加一个假的登录功能，只要输入密码“wayne”就可以进入主页页面，输出错误请显示“Please contact yinwenbrk@outlook.com”
 
- 修改：
+ todo:
  1. 在@knowledge_tree.html 页面，先显示“概括性的知识点”，然后下面做个阅读器，把@assets/usaco-CPH.pdf   │
 │    书内容放进来，保持pdf中的导航跳转，保持ui高级感，色彩丰富。
-
-todo：
-继续从https://usaco.org/index.php?page=training 更新problems.js, 加入题目到对应组别。
+  2. 继续从https://usaco.org/index.php?page=training 更新problems.js, 加入题目到对应组别。
