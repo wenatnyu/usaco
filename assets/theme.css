@@ -1,0 +1,123 @@
+:root{
+  --bg-start:#f7f9fc;
+  --bg-end:#eef2ff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --card-alt:#f9fafb;
+  --border:rgba(2,6,23,0.08);
+  --shadow:0 10px 30px rgba(15, 23, 42, 0.08);
+  --primary:#3b82f6;
+  --secondary:#a78bfa;
+  --accent:#22c55e;
+  --bronze:#cd7f32;
+  --silver:#9ea7ad;
+  --gold:#d4af37;
+  --platinum:#6b5b95;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root{
+    --bg-start:#0b1220;
+    --bg-end:#0b1220;
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+    --card:#0f172a;
+    --card-alt:#0b1326;
+    --border:rgba(148,163,184,0.18);
+    --shadow:0 10px 30px rgba(0,0,0,0.3);
+    --primary:#60a5fa;
+    --secondary:#c4b5fd;
+    --accent:#4ade80;
+  }
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at -10% -10%, rgba(99,102,241,0.08), transparent 60%),
+    radial-gradient(1200px 600px at 110% 10%, rgba(59,130,246,0.08), transparent 60%),
+    linear-gradient(180deg, var(--bg-start), var(--bg-end));
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+  line-height:1.6;
+}
+
+.container{max-width:1060px;margin:24px auto;padding:0 20px}
+
+h1{font-size:2.2em;margin:0 0 6px;background:linear-gradient(90deg,var(--primary),var(--secondary));-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{color:var(--muted);margin:0 0 16px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+.card{
+  background:linear-gradient(180deg,var(--card),var(--card-alt));
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px 18px;
+  box-shadow:var(--shadow);
+}
+.card h2{font-size:1.15em;margin:0 0 8px}
+.card p{color:var(--muted);margin:0 0 10px}
+
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Table styling */
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:16px;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{padding:12px 12px;border-bottom:1px solid var(--border);text-align:left}
+th{background:linear-gradient(180deg,rgba(99,102,241,0.12),rgba(99,102,241,0.06));font-weight:600}
+tr:nth-child(even) td{background:rgba(2,6,23,0.02)}
+
+/* Problem list sections */
+.level-header{
+  background:linear-gradient(90deg, var(--primary), var(--secondary));
+  color:white;
+  padding:14px 16px;
+  border-radius:12px;
+  text-align:center;
+  margin:10px 0 18px;
+  box-shadow:var(--shadow);
+}
+.problem-section{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  margin-bottom:16px;
+  background:linear-gradient(180deg,var(--card),var(--card-alt));
+  box-shadow:var(--shadow);
+}
+.problem-title{font-size:1.15em;margin:0 0 2px}
+.problem-link{font-size:0.92em;color:var(--secondary)}
+.problem-link:hover{text-decoration:underline}
+
+/* Controls and forms */
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+label{font-size:0.92em;color:var(--muted)}
+input,select,button{padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text)}
+button{background:linear-gradient(90deg,var(--primary),var(--secondary));color:#fff;border:none;cursor:pointer;box-shadow:var(--shadow)}
+button:hover{filter:brightness(0.98)}
+.result{border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:16px;background:linear-gradient(180deg,var(--card),var(--card-alt));box-shadow:var(--shadow)}
+
+/* Knowledge tree */
+.tree .node:nth-child(1) { background-color: #ffdddd; }
+.tree .node:nth-child(2) { background-color: #ddffdd; }
+.tree .node:nth-child(3) { background-color: #ddddff; }
+
+/* Badges for levels (optional accent if used) */
+.badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:0.8em;color:#fff}
+.badge.bronze{background:var(--bronze)}
+.badge.silver{background:var(--silver)}
+.badge.gold{background:var(--gold)}
+.badge.platinum{background:var(--platinum)}
+.badge.random {background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet); color: white;}
+
+/* Per-group color themes */
+body.theme-bronze{ --primary: var(--bronze); --secondary:#e0a15c; --accent:#f59e0b }
+body.theme-silver{ --primary: var(--silver); --secondary:#cbd5e1; --accent:#94a3b8 }
+body.theme-gold{ --primary: var(--gold); --secondary:#f3c969; --accent:#f59e0b }
+body.theme-platinum{ --primary: var(--platinum); --secondary:#b6a6d9; --accent:#a5b4fc } 
+
+.button{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--primary),var(--secondary));color:#fff;border:none;cursor:pointer;box-shadow:var(--shadow)}
+.button:hover{text-decoration:none;filter:brightness(0.98)}

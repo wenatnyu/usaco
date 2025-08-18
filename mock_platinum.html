@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>USACO 模拟赛 - 白金组</title>
+<link rel="stylesheet" href="assets/theme.css" />
+<script src="assets/problems.js"></script>
+</head>
+<body class="theme-platinum">
+
+<div class="container">
+<h1>USACO 模拟赛</h1>
+<p class="subtitle">白金组（Platinum）</p>
+
+<div class="level-header">
+    <h2>白金组 (Platinum)</h2>
+</div>
+
+<p><a class="button" href="mock_platinum_all.html">历年真题</a></p>
+
+<div id="problems-list"></div>
+  <a class="back" href="mock_index.html">← 返回模拟赛索引</a>
+</div>
+<script>
+(function render(){
+  if (typeof problems === 'undefined') return;
+  const divisionKey = 'platinum';
+  const list = [];
+  for (const season of problems){
+    for (const contest of season.contests){
+      const items = (contest.divisions && contest.divisions[divisionKey]) || [];
+      for (const p of items){
+        list.push({ title: p.title, url: 'https://usaco.org/' + p.link, contest: contest.name, season: season.year });
+      }
+    }
+  }
+  const root = document.getElementById('problems-list');
+  if (!list.length) {
+    root.innerHTML = '<div class="node">敬请期待：将补充更多白金组题目</div>';
+    return;
+  }
+  const picks = [];
+  const used = new Set();
+  while (picks.length < 3 && used.size < list.length){
+    const idx = Math.floor(Math.random() * list.length);
+    if (!used.has(idx)) { used.add(idx); picks.push(list[idx]); }
+  }
+  root.innerHTML = picks.map((p, i) => (
+    '<div class="problem-section">'
+    + '<h3 class="problem-title">' + (i+1) + '. '
+    + '<a class="problem-link" target="_blank" rel="noopener" href="' + p.url + '">' + p.title + '</a>'
+    + '</h3>'
+    + '<div class="subtitle">' + p.season + ' · ' + p.contest + '</div>'
+    + '</div>'
+  )).join('');
+})();
+</script>
+</body>
+</html> 
