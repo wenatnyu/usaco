@@ -13,14 +13,184 @@
       border-radius: 12px;
       box-shadow: var(--shadow);
     }
-  </style>
+      .tree-sections {
+      display: flex;
+      gap: 20px; /* Space between cards */
+      margin-bottom: 40px; /* Space below the sections */
+      flex-wrap: wrap; /* Allow wrapping on smaller screens */
+      justify-content: center; /* Center items when wrapped */
+    }
+
+    .tree-sections .node {
+      flex: 1; /* Distribute space equally */
+      min-width: 280px; /* Minimum width for cards before wrapping */
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Stronger shadow for metallic feel */
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      color: #fff; /* White text for better contrast on dark backgrounds */
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* Text shadow for depth */
+      border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle light border */
+      backdrop-filter: blur(5px); /* Glassmorphism effect */
+      -webkit-backdrop-filter: blur(5px); /* For Safari */
+      background-blend-mode: overlay; /* Blend mode for metallic effect */
+      background-size: 200% 200%; /* For animated gradients */
+      animation: gradientShift 10s ease infinite alternate; /* Animated gradient */
+    }
+
+    .tree-sections .node:hover {
+      transform: translateY(-5px); /* Lift effect on hover */
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .tree-sections .node h3 {
+      color: #fff; /* White heading */
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 1.8em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      padding-bottom: 10px;
+    }
+
+    .tree-sections .node ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .tree-sections .node li {
+      margin-bottom: 8px;
+      font-size: 1.1em;
+    }
+
+    /* Specific background colors/gradients for each section */
+    .node-basic {
+      background: linear-gradient(135deg, #4a00e0, #8e2de2); /* Deep purple to lighter purple */
+    }
+
+    .node-graph {
+      background: linear-gradient(135deg, #00c6ff, #0072ff); /* Bright blue to darker blue */
+    }
+
+    .node-advanced {
+      background: linear-gradient(135deg, #ff00cc, #333399); /* Pink to deep indigo */
+    }
+
+    /* Keyframes for animated gradient */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    /* Adjustments for smaller screens */
+    @media (max-width: 900px) {
+      .tree-sections {
+        flex-direction: column;
+        align-items: center;
+      }
+      .tree-sections .node {
+        width: 90%; /* Take more width on smaller screens */
+        max-width: 400px; /* Limit max width */
+      }
+    }
+        /* Refined PDF viewer styling */
+    #pdf-viewer-container {
+      position: relative;
+      width: 100%;
+      height: 800px; /* Default height */
+      border: none; /* Remove default iframe border */
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+      overflow: hidden; /* Ensure border-radius applies to iframe */
+      background-color: #f0f0f0; /* Light background for container */
+      transition: all 0.3s ease-in-out;
+    }
+
+    #pdf-viewer {
+      width: 100%;
+      height: 100%; /* Fill container */
+      border: none; /* Remove iframe border */
+      display: block; /* Remove extra space below iframe */
+    }
+
+    /* Immersive mode button styling */
+    .pdf-controls {
+      text-align: right;
+      margin-bottom: 15px;
+    }
+
+    #immersive-mode-toggle {
+      background-color: #007bff; /* Blue button */
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    #immersive-mode-toggle:hover {
+      background-color: #0056b3;
+      transform: translateY(-1px);
+    }
+
+    #immersive-mode-toggle:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    /* Immersive Mode Styles */
+    body.immersive-mode-active {
+      overflow: hidden; /* Hide scrollbar */
+    }
+
+    body.immersive-mode-active #pdf-viewer-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9999; /* Bring to front */
+      border-radius: 0; /* No border-radius in full screen */
+      box-shadow: none; /* No shadow in full screen */
+      background-color: rgba(0, 0, 0, 0.95); /* Dark overlay */
+    }
+
+    body.immersive-mode-active #pdf-viewer {
+      /* iframe already 100% height/width of container */
+    }
+
+    /* Hide other content in immersive mode */
+    body.immersive-mode-active .container > *:not(#pdf-viewer-container):not(.pdf-controls) {
+      display: none;
+    }
+
+    /* Adjust button in immersive mode */
+    body.immersive-mode-active .pdf-controls {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 10000;
+      text-align: right;
+    }
+
+    body.immersive-mode-active #immersive-mode-toggle {
+      background-color: #dc3545; /* Red button to exit */
+    }
+
+    body.immersive-mode-active #immersive-mode-toggle:hover {
+      background-color: #c82333;
+    }
+    </style>
 </head>
 <body class="theme-gold">
   <div class="container">
   <h1>USACO 知识树</h1>
   <p class="subtitle">本知识树是根据《Competitive Programmer's Handbook》一书的章节结构生成的。</p>
-  <div class="tree">
-    <div class="node">
+  <div class="tree-sections">
+    <div class="node node-basic">
       <h3>第一部分：基础技术</h3>
       <ul>
         <li>引言</li>
@@ -34,7 +204,7 @@
         <li>范围查询</li>
       </ul>
     </div>
-    <div class="node">
+    <div class="node node-graph">
       <h3>第二部分：图算法</h3>
       <ul>
         <li>图遍历</li>
@@ -48,7 +218,7 @@
         <li>流和割</li>
       </ul>
     </div>
-    <div class="node">
+    <div class="node node-advanced">
       <h3>第三部分：高级主题</h3>
       <ul>
         <li>数学</li>
@@ -65,9 +235,31 @@
   </div>
 
   <h2>《Competitive Programmer's Handbook》</h2>
-  <iframe id="pdf-viewer" src="assets/usaco-CPH.pdf"></iframe>
+  <div class="pdf-controls">
+    <button id="immersive-mode-toggle">进入沉浸阅读模式</button>
+  </div>
+  <div id="pdf-viewer-container">
+    <iframe id="pdf-viewer" src="assets/usaco-CPH.pdf"></iframe>
+  </div>
 
   <a class="back" href="index.html">← 返回学习主页</a>
 </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const immersiveModeToggle = document.getElementById('immersive-mode-toggle');
+      const body = document.body;
+
+      if (immersiveModeToggle) {
+        immersiveModeToggle.addEventListener('click', function() {
+          body.classList.toggle('immersive-mode-active');
+          if (body.classList.contains('immersive-mode-active')) {
+            immersiveModeToggle.textContent = '退出沉浸阅读模式';
+          } else {
+            immersiveModeToggle.textContent = '进入沉浸阅读模式';
+          }
+        });
+      }
+    });
+  </script>
 </body>
 </html>
