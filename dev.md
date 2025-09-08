@@ -39,3 +39,5 @@ gemini cli 爬取题目做成problem.js
  1. 在@knowledge_tree.html 页面，先显示“概括性的知识点”，然后下面做个阅读器，把@assets/usaco-CPH.pdf   │
 │    书内容放进来，保持pdf中的导航跳转，保持ui高级感，色彩丰富。
   2. 继续从https://usaco.org/index.php?page=training 更新problems.js, 加入题目到对应组别。
+
+  3.  修复各个组别的题目link。
